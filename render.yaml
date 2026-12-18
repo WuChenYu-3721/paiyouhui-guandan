@@ -1,0 +1,21 @@
+# Render Blueprint（https://render.com/docs/blueprint-spec）
+# 使用方式：把项目推到 GitHub/GitLab 后，在 Render 控制台 New → Blueprint，选择仓库即可。
+# 注意：免费实例闲置会休眠；且房间状态保存在进程内存中，重启/休眠后进行中的房间会关闭。
+services:
+  - type: web
+    name: paiyouhui-guandan
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --omit=dev --no-audit --no-fund
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: TURN_SECONDS
+        value: "60"
+      - key: HOST_RECONNECT_GRACE_SECONDS
+        value: "20"
+      - key: MAX_MEMBERS
+        value: "16"

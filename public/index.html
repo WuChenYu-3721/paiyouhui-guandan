@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07130f">
+  <meta name="description" content="牌友汇 · 在线掼蛋：好友开房、四人真人在线对战，两副牌标准掼蛋规则，支持选座、旁观、倒计时、掉线重连。">
+  <title>牌友汇 · 在线掼蛋</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-glow bg-glow--one"></div>
+    <div class="bg-glow bg-glow--two"></div>
+    <div class="bg-glow bg-glow--three"></div>
+    <div class="bg-grain"></div>
+    <div class="bg-suits">
+      <span>♠</span><span>♥</span><span>♣</span><span>♦</span>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" id="brand-btn" type="button" aria-label="牌友汇 · 返回首页">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="brand-card brand-card--back">♣</span>
+          <span class="brand-card brand-card--front">♠</span>
+        </span>
+        <span class="brand-text">
+          <strong>牌友汇</strong>
+          <small>在线棋牌室</small>
+        </span>
+      </button>
+      <div class="topbar-right">
+        <div id="conn-pill" class="conn-pill is-connecting" role="status">
+          <i></i><span id="conn-text">连接中</span>
+        </div>
+        <button id="nick-btn" class="nick-btn" type="button" title="修改昵称">
+          <span class="nick-avatar" id="nick-avatar">玩</span>
+          <span class="nick-name" id="nick-name">玩家</span>
+          <span class="nick-edit" aria-hidden="true">✎</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="net-banner" class="net-banner" role="status" hidden>
+    <span class="net-banner-dot"></span>
+    <span id="net-banner-text">网络连接中断，正在自动重连…</span>
+  </div>
+
+  <main id="app" class="app-shell">
+    <div class="boot-screen">
+      <div class="boot-cards" aria-hidden="true"><span>♠</span><span>♥</span><span>♣</span></div>
+      <p>正在准备牌桌…</p>
+    </div>
+  </main>
+
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+  <div id="result-root"></div>
+  <div id="modal-root"></div>
+
+  <noscript>
+    <div class="noscript">牌友汇需要启用 JavaScript 才能进入房间和对局，请在浏览器设置中允许 JavaScript 后刷新页面。</div>
+  </noscript>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

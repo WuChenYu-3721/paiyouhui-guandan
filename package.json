@@ -1,0 +1,29 @@
+{
+  "name": "paiyouhui-guandan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "牌友汇 · 在线掼蛋：Node.js + Express + Socket.IO 真实多人联机棋牌室",
+  "main": "server/index.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test tests/rules.test.js tests/game.test.js tests/e2e.test.js",
+    "test:unit": "node --test tests/rules.test.js tests/game.test.js",
+    "test:e2e": "node --test tests/e2e.test.js",
+    "test:ui": "node tests/ui.test.js",
+    "smoke": "node scripts/smoke-deploy.js"
+  },
+  "dependencies": {
+    "compression": "^1.8.2",
+    "express": "^5.1.0",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0",
+    "socket.io-client": "^4.8.1"
+  }
+}

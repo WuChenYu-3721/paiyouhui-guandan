@@ -1,0 +1,11 @@
+services:
+  guandan:
+    build: .
+    container_name: paiyouhui-guandan
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      TURN_SECONDS: "60"
+      HOST_RECONNECT_GRACE_SECONDS: "20"
+    restart: unless-stopped
