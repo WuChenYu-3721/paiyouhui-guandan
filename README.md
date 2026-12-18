@@ -221,6 +221,17 @@ npm run smoke -- http://127.0.0.1:3000
 ### 方式 A：Render（推荐，最省事）
 
 1. 将项目推送到 GitHub / GitLab 仓库（`render.yaml` 已在仓库根目录，`.gitignore` 已排除依赖与临时文件）。
+   如果还没有远程仓库，可在项目根目录执行（GitHub 上先创建一个空仓库，不要勾选 README）：
+
+   ```bash
+   git init -b main
+   git add .
+   git commit -m "Deploy paiyouhui-guandan"
+   git remote add origin https://github.com/<你的账号>/<仓库名>.git
+   git push -u origin main
+   ```
+
+   本交付目录已经完成 `git init` 与提交，只需把上面的 `git remote add` 和 `git push` 换成自己的仓库地址执行。
 2. 登录 [Render](https://render.com) → **New** → **Blueprint**，选择该仓库；Render 会读取根目录的 `render.yaml`。
 3. 按提示确认服务（免费套餐可能因地区/政策调整而不可选，可在控制台把 Plan 改成可用的免费/低价套餐），点击 **Apply**。
 4. 部署完成后 Render 会给出 `https://<service>.onrender.com` 访问地址；打开即为可分享链接，`/healthz` 应返回 `{"status":"ok",...}`。
